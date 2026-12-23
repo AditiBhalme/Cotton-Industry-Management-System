@@ -293,21 +293,19 @@ builder.Services.AddSwaggerGen(options =>
 
 // CORS configuration
 
+var frontendOrigin =
+    builder.Configuration["Frontend:Origin"]
+    ?? "http://localhost:5173";
+
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy(
-        "AllowFrontend",
-
-        policy =>
-        {
-            policy
-                .WithOrigins(
-                    "http://localhost:5173"
-                )
-                .AllowAnyHeader()
-                .AllowAnyMethod();
-        }
-    );
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy
+            .WithOrigins(frontendOrigin)
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
 });
 
 var app = builder.Build();
@@ -330,15 +328,14 @@ if (seedAdmin)
     return;
 }
 
-// Enable Swagger during development
-
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
 
     app.UseSwaggerUI();
 }
-else
+else if (!builder.Configuration.GetValue<bool>(
+    "Hosting:BehindRenderProxy"))
 {
     app.UseHttpsRedirection();
 }
@@ -356,5 +353,14 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapGet("/health", () =>
+{
+    return Results.Ok(new
+    {
+        status = "ok"
+    });
+
+}).AllowAnonymous();
 
 app.Run();
