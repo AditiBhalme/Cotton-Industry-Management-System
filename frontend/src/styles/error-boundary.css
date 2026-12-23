@@ -1,0 +1,51 @@
+.application-error-page {
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f7f6;
+  box-sizing: border-box;
+}
+
+.application-error-card {
+  width: 100%;
+  max-width: 470px;
+  padding: 40px;
+  background: #ffffff;
+  border: 1px solid #e2e8e5;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.application-error-card h1 {
+  color: #1f2937;
+  font-size: 28px;
+  margin: 0 0 16px;
+}
+
+.application-error-card p {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 10px 0;
+}
+
+.application-error-card button {
+  margin-top: 24px;
+  min-height: 44px;
+}
+
+@media (max-width: 480px) {
+
+  .application-error-card {
+    padding: 25px;
+  }
+
+  .application-error-card h1 {
+    font-size: 24px;
+  }
+
+}

@@ -1,0 +1,277 @@
+/* Unified professional polish across all pages */
+
+:root {
+  --ci-primary: #14533b;
+  --ci-primary-hover: #0f412e;
+  --ci-accent: #1f7a55;
+  --ci-accent-soft: #e9f3ee;
+  --ci-surface: #ffffff;
+  --ci-bg: #f4f7f5;
+  --ci-border: #e1e8e4;
+  --ci-text: #152b22;
+  --ci-muted: #5c7068;
+  --ci-shadow-sm: 0 1px 2px rgba(16, 42, 32, 0.04), 0 4px 14px rgba(16, 42, 32, 0.04);
+  --ci-shadow-md: 0 4px 18px rgba(16, 42, 32, 0.08);
+  --ci-radius: 14px;
+}
+
+body {
+  background: var(--ci-bg);
+  color: var(--ci-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth numeric alignment everywhere */
+.management-table td,
+.purchase-summary-card h2,
+.report-summary-card h2,
+.live-stat-card h2,
+.live-payment-grid strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Navbar refinement */
+.navbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ci-border);
+  box-shadow: 0 1px 4px rgba(16, 42, 32, 0.03);
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.current-date {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ci-muted);
+  background: var(--ci-bg);
+  border: 1px solid var(--ci-border);
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Sidebar refinement */
+.sidebar {
+  background: linear-gradient(180deg, #0f3d2c 0%, #0b2f22 100%);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+
+.sidebar-menu a {
+  border-radius: 10px;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.sidebar-menu a:hover {
+  transform: translateX(2px);
+}
+
+.sidebar-menu a.active {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+}
+
+/* Page layout breathing room */
+.management-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.management-heading h1 {
+  letter-spacing: -0.025em;
+  color: #103527;
+}
+
+.management-heading p {
+  color: var(--ci-muted);
+}
+
+.unit-hint {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ci-muted);
+  background: var(--ci-accent-soft);
+  border: 1px solid #d2e4db;
+  padding: 2px 8px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+/* Summary card grids */
+.purchase-summary-grid,
+.report-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.purchase-summary-card,
+.report-summary-card,
+.live-stat-card {
+  background: var(--ci-surface);
+  border: 1px solid var(--ci-border);
+  border-radius: var(--ci-radius);
+  box-shadow: var(--ci-shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.purchase-summary-card,
+.report-summary-card {
+  padding: 20px 22px;
+}
+
+.purchase-summary-card p,
+.report-summary-card p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ci-muted);
+}
+
+.purchase-summary-card h2,
+.report-summary-card h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ci-primary);
+}
+
+.purchase-summary-card:hover,
+.report-summary-card:hover,
+.live-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ci-shadow-md);
+  border-color: #c7d9d0;
+}
+
+/* Content cards & panels */
+.management-card,
+.live-panel {
+  background: var(--ci-surface);
+  border: 1px solid var(--ci-border);
+  border-radius: var(--ci-radius);
+  box-shadow: var(--ci-shadow-sm);
+}
+
+/* Tables */
+.table-responsive {
+  border-radius: 10px;
+  border: 1px solid var(--ci-border);
+  overflow-x: auto;
+}
+
+.management-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.management-table thead th {
+  background: #f0f5f2;
+  color: #214335;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--ci-border);
+  white-space: nowrap;
+}
+
+.management-table tbody td {
+  padding: 13px 16px;
+  border-bottom: 1px solid #edf2ef;
+  font-size: 13.5px;
+  color: var(--ci-text);
+  vertical-align: middle;
+}
+
+.management-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.management-table tbody tr:hover {
+  background: #f6faf8;
+}
+
+/* Form controls */
+.management-page input:not([type="checkbox"]):not([type="radio"]),
+.management-page select,
+.management-page textarea,
+.search-input {
+  border: 1px solid #cfdcd5;
+  border-radius: 9px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.management-page input:focus,
+.management-page select:focus,
+.management-page textarea:focus,
+.search-input:focus {
+  outline: none;
+  border-color: var(--ci-accent);
+  box-shadow: 0 0 0 3px rgba(31, 122, 85, 0.14);
+}
+
+/* Buttons */
+.primary-button {
+  background: var(--ci-primary);
+  border-radius: 10px;
+  font-weight: 600;
+  transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+  box-shadow: 0 2px 6px rgba(20, 83, 59, 0.18);
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--ci-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(20, 83, 59, 0.24);
+}
+
+.edit-button,
+.delete-button,
+.cancel-button {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+/* Feedback banners */
+.success-message,
+.error-message {
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+/* Responsive polish */
+@media (max-width: 768px) {
+  .current-date {
+    display: none;
+  }
+
+  .purchase-summary-card h2,
+  .report-summary-card h2 {
+    font-size: 22px;
+  }
+}
