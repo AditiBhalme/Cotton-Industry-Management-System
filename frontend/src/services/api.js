@@ -22,7 +22,7 @@ const api = axios.create({
     "Content-Type": "application/json",
   },
 
-  timeout: 10000,
+  timeout: 90000,
 });
 
 // Add JWT to API requests
