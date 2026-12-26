@@ -89,7 +89,7 @@ function Login() {
           <div className="auth-brand">
 
             <img
-              src="/images/logo.png"
+              src="/images/logo.jpeg"
               alt="Cotton Industry logo"
             />
 
@@ -131,7 +131,7 @@ function Login() {
           <div className="auth-mobile-brand">
 
             <img
-              src="/images/logo.png"
+              src="/images/logo.jpeg"
               alt="Cotton Industry logo"
             />
 

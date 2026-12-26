@@ -9,7 +9,7 @@ function Brand() {
         <div className="brand-fallback">CI</div>
       ) : (
         <img
-          src="/images/logo.png"
+          src="/images/logo.jpeg"
           alt="Company Logo"
           className="logo"
           onError={() => setImageError(true)}
