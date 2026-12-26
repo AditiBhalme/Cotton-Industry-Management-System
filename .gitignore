@@ -1,37 +1,42 @@
 # Backend generated files
-backend/bin/
-backend/obj/
+bin/
+obj/
+publish/
 backend/.dotnet-home/
+artifacts/
 
 # Frontend generated files
-frontend/node_modules/
-frontend/dist/
+node_modules/
+dist/
 
-# Environment files
+# Environment variables
 .env
 .env.*
 !.env.example
 
+# Local configuration
+appsettings.Development.json
+appsettings.Local.json
+
 # IDE files
 .vs/
+.vscode/
 *.user
 *.suo
+
+# Logs
+*.log
 
 # Operating system files
 .DS_Store
 Thumbs.db
 
-# Logs
-*.log
-
-# Private secret files
+# Private files
 secrets.json
 *.pfx
 *.key
+*.pem
 
 # Database backups
 *.backup
 *.dump
-
-# Published builds
-artifacts/
